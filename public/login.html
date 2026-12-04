@@ -1,28 +1,80 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-	<title>Login</title>
+<!-- Page information for the browser and search engines -->
+
+	<meta charset="UTF-8">
+
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<meta name="description" content="Log in to your Reel Log watchlist.">
+
+	<meta name="keywords" content="login, films, movies, tv shows, watchlist">
+
+	<meta name="author" content="Rishi Shah">
+
+	<title>Reel Log - Login</title>
+
+	<!-- Loads the typeface the whole site uses -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" type="text/css" href="styles.css">
+	<!-- Links the external style sheet used by every page -->
+
 </head>
 
 <body>
 
-	<h2>Login</h2>
+	<div id="container">
+	<!-- Holds and centres the whole page -->
 
-	<!-- the form sends what the user types to the /login endpoint in server.js -->
-	<form action="/login" method="POST">
+		<div id="topbar">
+		<!-- The site name on the left and the menu on the right -->
 
-		<label for="username">Username</label><br>
-		<input type="text" name="username" id="username" size="20"/><br>
+			<a href="index.html" class="logo">Reel<span>Log</span></a>
 
-		<label for="password">Password</label><br>
-		<input type="password" name="password" id="password" size="30"/><br>
+			<div id="navigation">
+				<a href="index.html">Home</a>
+				<a href="login.html">Login</a>
+				<a href="register.html">Register</a>
+			</div>
 
-		<input type="submit"/>
+		</div>
 
-	</form>
+		<div class="panel narrow">
+		<!-- The login form, in a narrower box than the rest of the site -->
 
-	<!-- link for people who do not have an account yet -->
-	<p>Need an account? <a href="register.html">Register</a> here</p>
+			<h2>Login</h2>
+
+			<!-- Sends what the user types to the /login endpoint in server.js -->
+			<form action="/login" method="POST">
+
+				<label for="username">Username</label>
+				<input type="text" name="username" id="username" required>
+
+				<label for="password">Password</label>
+				<input type="password" name="password" id="password" required>
+
+				<input type="submit" value="Log in">
+
+			</form>
+
+			<!-- Link for people who do not have an account yet -->
+			<p class="dim" style="margin-top:18px">Need an account? <a href="register.html">Register</a> here.</p>
+
+		</div>
+
+		<div id="footer">
+		<!-- Closing note at the bottom of the page -->
+
+			<p>Reel Log &middot; CSC 4370 final project</p>
+
+		</div>
+
+	</div>
 
 </body>
 

@@ -1,0 +1,504 @@
+/* styles.css - the external style sheet for every page of the site */
+
+
+/* ---------- COLOUR THEME ----------
+   Every colour is kept in a variable here so the whole site can be
+   recoloured from one place. */
+
+:root {
+	--bg: #0a0c11;                   /* the dark background behind everything */
+	--surface: #141821;              /* the boxes that hold content */
+	--surface-2: #1b2130;            /* a slightly lighter box, used on hover */
+	--line: #262d3d;                 /* thin dividing lines and borders */
+	--text: #f0f2f7;                 /* the main text colour */
+	--text-dim: #8992a6;             /* less important text, like years */
+	--accent: #ffb43d;               /* the amber used for the logo and buttons */
+	--accent-dark: #d9922a;          /* a darker amber for button edges */
+	--danger: #ff5f6d;               /* the red used on delete buttons */
+
+	/* one colour per status, so a list can be read at a glance */
+	--watchlist: #5b9dff;            /* blue for something not started */
+	--watching: #ffb43d;             /* amber for something in progress */
+	--finished: #46cf8b;             /* green for something completed */
+}
+
+
+/* ---------- PAGE BASICS ---------- */
+body {
+	background-color: var(--bg);     /* dark page background */
+	color: var(--text);              /* light text so it reads on the dark */
+	/* the browser's own interface font first, with fallbacks after it */
+	font-family: "Space Grotesk", -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: 15px;                 /* the default text size */
+	line-height: 1.6;                /* space between lines of text */
+	margin: 0;                       /* removes the browser's default gap */
+	padding: 0;                      /* removes the browser's default spacing */
+	-webkit-font-smoothing: antialiased;  /* makes text look less heavy on mac */
+}
+
+#container {
+	max-width: 1100px;               /* the widest the content ever gets */
+	margin: 0 auto;                  /* auto on the sides centres the page */
+	padding: 0 24px 60px 24px;       /* space at the sides and under the content */
+}
+
+
+/* ---------- THE BAR ACROSS THE TOP ---------- */
+#topbar {
+	display: flex;                   /* puts the logo and menu in one row */
+	align-items: center;             /* lines them up down the middle */
+	justify-content: space-between;  /* logo on the left, menu on the right */
+	padding: 22px 0 18px 0;          /* space above and below the bar */
+	border-bottom: 1px solid var(--line);  /* thin line under the whole bar */
+	margin-bottom: 34px;             /* gap between the bar and the content */
+	flex-wrap: wrap;                 /* the menu drops below on a narrow screen */
+	gap: 12px;                       /* space between the rows if it wraps */
+}
+
+/* the site name in the top left */
+.logo {
+	font-size: 23px;                 /* larger than anything else in the bar */
+	font-weight: 700;                /* heavy so it reads as the title */
+	letter-spacing: -0.5px;          /* pulls the letters slightly together */
+	color: var(--text);              /* the first half is plain white */
+	text-decoration: none;           /* no underline on the logo */
+}
+
+.logo span {
+	color: var(--accent);            /* the second half is amber */
+}
+
+#navigation {
+	display: flex;                   /* puts the links in a row */
+	gap: 26px;                       /* space between one link and the next */
+	align-items: center;             /* lines the links up with each other */
+}
+
+#navigation a {
+	font-size: 14px;                 /* slightly smaller than body text */
+	font-weight: 500;                /* a little heavier than normal text */
+	color: var(--text-dim);          /* dimmed until the mouse is over them */
+	text-decoration: none;           /* no underline */
+}
+
+#navigation a:hover {
+	color: var(--text);              /* brightens on mouse over */
+}
+
+
+/* ---------- LINKS ---------- */
+a {
+	color: var(--accent);            /* amber links */
+	text-decoration: none;           /* no underline by default */
+}
+
+a:hover {
+	text-decoration: underline;      /* underline appears on mouse over */
+}
+
+
+/* ---------- HEADINGS AND TEXT ---------- */
+h1 {
+	font-size: 27px;                 /* the largest heading on a page */
+	font-weight: 700;                /* heavy */
+	letter-spacing: -0.5px;          /* pulls the letters slightly together */
+	margin: 0 0 6px 0;               /* small gap underneath only */
+}
+
+h2 {
+	font-size: 19px;                 /* smaller than the h1 */
+	font-weight: 600;                /* bold but not as heavy as the h1 */
+	letter-spacing: -0.2px;          /* very slightly tightened */
+	margin: 0 0 16px 0;              /* gap underneath only */
+}
+
+h3 {
+	font-size: 14px;                 /* small, used for titles under a poster */
+	font-weight: 600;                /* bold so it stands out from the year */
+	margin: 0;                       /* spacing is handled by the card instead */
+	line-height: 1.35;               /* tighter, since titles can wrap */
+}
+
+p {
+	margin: 0 0 12px 0;              /* gap under a paragraph only */
+}
+
+.dim {
+	color: var(--text-dim);          /* for small notes under a heading */
+	font-size: 13px;                 /* small print */
+}
+
+.good {
+	color: var(--finished);          /* green, used for success messages */
+}
+
+.error {
+	color: var(--danger);            /* red, used for error messages */
+}
+
+/* the line of text that sits under a page heading */
+.subhead {
+	color: var(--text-dim);          /* dimmed */
+	font-size: 14px;                 /* slightly smaller than body text */
+	margin: 0 0 26px 0;              /* gap before whatever follows */
+}
+
+
+/* ---------- FORMS ---------- */
+form {
+	margin: 0;                       /* removes the browser's default gap */
+}
+
+label {
+	display: block;                  /* puts each label on its own line */
+	margin-bottom: 7px;              /* small gap under the label */
+	color: var(--text-dim);          /* dimmed so the input stands out */
+	font-size: 12px;                 /* small print */
+	font-weight: 500;                /* slightly heavier than normal */
+	text-transform: uppercase;       /* capitals make it read as a label */
+	letter-spacing: 0.6px;           /* spaced out, which capitals need */
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+	background-color: var(--bg);     /* dark fill inside the box */
+	color: var(--text);              /* light text as the user types */
+	border: 1px solid var(--line);   /* thin outline around the box */
+	border-radius: 7px;              /* slightly rounded corners */
+	padding: 11px 13px;              /* space between the text and the edge */
+	width: 100%;                     /* fills the width it is given */
+	margin-bottom: 16px;             /* gap before the next field */
+	font-family: inherit;            /* uses the same typeface as the page */
+	font-size: 14px;                 /* readable size inside the box */
+	box-sizing: border-box;          /* stops the padding making it too wide */
+}
+
+/* the amber outline that appears on whichever box is being typed in */
+input:focus,
+select:focus,
+textarea:focus {
+	outline: none;                   /* removes the browser's own outline */
+	border-color: var(--accent);     /* amber edge instead */
+}
+
+textarea {
+	height: 100px;                   /* taller than a one line box */
+	resize: vertical;                /* the user can drag it taller */
+	line-height: 1.5;                /* space between the lines typed */
+}
+
+button,
+input[type="submit"] {
+	background-color: var(--accent); /* amber button */
+	color: #15171f;                  /* dark lettering on the amber */
+	border: 1px solid var(--accent-dark);  /* slightly darker amber edge */
+	border-radius: 7px;              /* matches the rounded input boxes */
+	padding: 11px 20px;              /* space inside the button */
+	font-family: inherit;            /* uses the same typeface as the page */
+	font-size: 14px;                 /* readable button text */
+	font-weight: 600;                /* bold lettering */
+	cursor: pointer;                 /* the arrow becomes a hand */
+}
+
+button:hover,
+input[type="submit"]:hover {
+	background-color: #ffc661;       /* a brighter amber on mouse over */
+}
+
+/* a quieter button, used where amber would be too loud */
+button.ghost {
+	background-color: transparent;   /* no fill */
+	color: var(--text-dim);          /* dimmed lettering */
+	border: 1px solid var(--line);   /* thin grey outline */
+}
+
+button.ghost:hover {
+	background-color: var(--surface-2);  /* fills in slightly on mouse over */
+	color: var(--text);              /* and the lettering brightens */
+}
+
+
+/* ---------- THE BOXES THAT HOLD CONTENT ---------- */
+.panel {
+	background-color: var(--surface);    /* lighter than the page background */
+	border: 1px solid var(--line);       /* thin outline */
+	border-radius: 12px;                 /* rounded corners */
+	padding: 26px;                       /* space between the edge and content */
+	margin-bottom: 20px;                 /* gap before the next box */
+}
+
+/* the narrower box used by the login and register forms */
+.panel.narrow {
+	max-width: 380px;                /* keeps short forms from stretching */
+	margin-left: auto;               /* auto on both sides */
+	margin-right: auto;              /* centres the box */
+	margin-top: 50px;                /* space below the top bar */
+}
+
+
+/* ---------- THE POSTER GRID ---------- */
+.grid {
+	display: grid;                   /* lays the cards out in rows and columns */
+	/* fits as many 165px columns as there is room for, then shares out the rest */
+	grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+	gap: 26px 20px;                  /* space between the rows, then the columns */
+	margin-bottom: 30px;             /* gap before whatever follows the grid */
+}
+
+/* one film or show in the grid */
+.poster-card {
+	display: flex;                   /* stacks the poster and text */
+	flex-direction: column;          /* one above the other rather than side by side */
+}
+
+/* the poster itself, and anything sitting on top of it */
+.poster-frame {
+	position: relative;              /* lets the badges sit on top of the image */
+	display: block;                  /* fills the width of the card */
+	border-radius: 10px;             /* rounded corners */
+	overflow: hidden;                /* crops the image to those corners */
+	background-color: var(--surface-2);  /* shows through if there is no poster */
+	border: 1px solid var(--line);   /* thin frame */
+	aspect-ratio: 2 / 3;             /* film posters are twice as tall as wide */
+	margin-bottom: 10px;             /* gap between the poster and the title */
+}
+
+.poster-frame img {
+	width: 100%;                     /* fills the frame across */
+	height: 100%;                    /* and down */
+	object-fit: cover;               /* crops rather than squashing the image */
+	display: block;                  /* removes the small gap under an image */
+}
+
+/* lifts the poster slightly when the mouse is over it */
+a.poster-frame:hover {
+	border-color: var(--accent);     /* amber edge */
+	transform: translateY(-3px);     /* moves it up a few pixels */
+	transition: transform 0.12s;     /* makes the movement smooth */
+}
+
+/* the coloured bar along the bottom of a poster showing its status */
+.status-strip {
+	position: absolute;              /* sits on top of the poster */
+	left: 0;                         /* stretches from the left edge */
+	right: 0;                        /* to the right edge */
+	bottom: 0;                       /* along the very bottom */
+	height: 4px;                     /* a thin bar */
+}
+
+/* the strip only, so these colours never leak onto anything else */
+.status-strip.s-watchlist { background-color: var(--watchlist); }   /* blue */
+.status-strip.s-watching  { background-color: var(--watching); }    /* amber */
+.status-strip.s-finished  { background-color: var(--finished); }    /* green */
+
+/* the user's score, in the top right corner of the poster */
+.rating-badge {
+	position: absolute;              /* sits on top of the poster */
+	top: 8px;                        /* just in from the top */
+	right: 8px;                      /* and in from the right */
+	background-color: rgba(10,12,17,0.85);  /* dark, so it reads over any poster */
+	color: var(--accent);            /* amber number */
+	font-size: 12px;                 /* small print */
+	font-weight: 700;                /* heavy, since it is small */
+	padding: 3px 8px;                /* space inside the badge */
+	border-radius: 20px;             /* fully rounded ends */
+}
+
+/* the year and type under a title */
+.poster-card .meta {
+	color: var(--text-dim);          /* dimmed */
+	font-size: 12px;                 /* small print */
+	margin: 3px 0 0 0;               /* small gap above only */
+}
+
+/* the word Watchlist, Watching or Finished under a title */
+.status-label {
+	font-size: 12px;                 /* small print */
+	font-weight: 600;                /* bold */
+	margin: 7px 0 0 0;               /* gap above only */
+}
+
+.status-label.s-watchlist { color: var(--watchlist); }  /* blue text */
+.status-label.s-watching  { color: var(--watching); }   /* amber text */
+.status-label.s-finished  { color: var(--finished); }   /* green text */
+
+/* the Edit and Delete row under a card */
+.card-actions {
+	display: flex;                   /* puts them in a row */
+	gap: 12px;                       /* space between them */
+	align-items: center;             /* lines them up with each other */
+	margin-top: 9px;                 /* gap above the row */
+}
+
+.card-actions a {
+	font-size: 12px;                 /* small print */
+	color: var(--text-dim);          /* dimmed until hovered */
+}
+
+.card-actions a:hover {
+	color: var(--accent);            /* amber on mouse over */
+}
+
+/* the delete button, kept quiet until the mouse is over it */
+.card-actions button {
+	background: none;                /* no fill */
+	border: none;                    /* no outline */
+	color: var(--text-dim);          /* dimmed, same as the edit link */
+	font-size: 12px;                 /* matches the edit link */
+	font-weight: 500;                /* slightly heavier than normal */
+	padding: 0;                      /* no space inside, so it lines up */
+	cursor: pointer;                 /* the arrow becomes a hand */
+}
+
+.card-actions button:hover {
+	color: var(--danger);            /* turns red on mouse over */
+	background: none;                /* stays unfilled */
+}
+
+/* the status picker and Add button under a search result */
+.add-form {
+	display: flex;                   /* puts them in a row */
+	gap: 7px;                        /* space between them */
+	margin-top: 9px;                 /* gap above the row */
+}
+
+.add-form select {
+	margin-bottom: 0;                /* the row handles the spacing instead */
+	padding: 7px 9px;                /* smaller than a normal input */
+	font-size: 12px;                 /* small print */
+	flex: 1;                         /* takes up the space the button does not */
+}
+
+.add-form button {
+	padding: 7px 14px;               /* smaller than a normal button */
+	font-size: 12px;                 /* small print */
+	flex-shrink: 0;                  /* stops the button being squeezed */
+}
+
+
+/* ---------- THE STATUS FILTER LINKS ---------- */
+.filters {
+	display: flex;                   /* puts the links in a row */
+	gap: 8px;                        /* space between them */
+	flex-wrap: wrap;                 /* they wrap on a narrow screen */
+	margin-bottom: 26px;             /* gap before the grid */
+}
+
+.filters a {
+	font-size: 13px;                 /* smaller than body text */
+	font-weight: 500;                /* slightly heavier than normal */
+	color: var(--text-dim);          /* dimmed until it is the one being shown */
+	border: 1px solid var(--line);   /* thin outline around each one */
+	border-radius: 20px;             /* fully rounded ends */
+	padding: 6px 15px;               /* space inside */
+	text-decoration: none;           /* no underline, even on hover */
+}
+
+.filters a:hover {
+	color: var(--text);              /* brightens on mouse over */
+	text-decoration: none;           /* still no underline */
+}
+
+/* the filter the user is currently looking at */
+.filters a.current {
+	color: var(--bg);                /* dark lettering */
+	background-color: var(--accent); /* on an amber fill */
+	border-color: var(--accent);     /* with a matching edge */
+}
+
+
+/* ---------- THE SEARCH BAR ---------- */
+.searchbar {
+	display: flex;                   /* puts the box and button in a row */
+	gap: 10px;                       /* space between them */
+	max-width: 560px;                /* stops it stretching the whole page */
+}
+
+.searchbar input[type="search"] {
+	margin-bottom: 0;                /* the row handles the spacing instead */
+}
+
+.searchbar button {
+	flex-shrink: 0;                  /* stops the button being squeezed */
+}
+
+
+/* ---------- THE EDIT PAGE ---------- */
+.detail {
+	display: flex;                   /* puts the poster and the form side by side */
+	gap: 30px;                       /* space between them */
+	align-items: flex-start;         /* lines them up at the top */
+	flex-wrap: wrap;                 /* the form drops below on a narrow screen */
+}
+
+/* the poster column on the edit page */
+.detail .poster-frame {
+	width: 200px;                    /* wider than a grid poster */
+	flex-shrink: 0;                  /* stops it being squeezed */
+}
+
+/* the form column on the edit page */
+.detail .panel {
+	flex: 1;                         /* takes up the rest of the width */
+	min-width: 300px;                /* but never gets too narrow to use */
+	margin-bottom: 0;                /* the page handles the spacing instead */
+}
+
+
+/* ---------- THE PROFILE COUNTS ---------- */
+.stats {
+	display: flex;                   /* puts the three counts in a row */
+	gap: 14px;                       /* space between them */
+	flex-wrap: wrap;                 /* they wrap on a narrow screen */
+}
+
+/* one count, such as how many titles are finished */
+.stat {
+	background-color: var(--bg);     /* darker than the panel it sits in */
+	border: 1px solid var(--line);   /* thin outline */
+	border-radius: 10px;             /* rounded corners */
+	padding: 16px 22px;              /* space inside */
+	min-width: 110px;                /* keeps them all a similar size */
+}
+
+.stat .num {
+	font-size: 28px;                 /* much larger than the label */
+	font-weight: 700;                /* heavy */
+	line-height: 1.1;                /* tight, since it is one line */
+}
+
+/* each count is coloured to match its status */
+.num-watchlist { color: var(--watchlist); }   /* blue */
+.num-watching  { color: var(--watching); }    /* amber */
+.num-finished  { color: var(--finished); }    /* green */
+
+.stat .lbl {
+	font-size: 12px;                 /* small print */
+	color: var(--text-dim);          /* dimmed */
+	margin-top: 3px;                 /* small gap under the number */
+}
+
+
+/* ---------- THE EMPTY LIST MESSAGE ---------- */
+.empty {
+	text-align: center;              /* centres everything inside */
+	padding: 60px 20px;              /* plenty of space around the message */
+	border: 1px dashed var(--line);  /* a dashed outline rather than solid */
+	border-radius: 12px;             /* rounded corners */
+	color: var(--text-dim);          /* dimmed */
+}
+
+
+/* ---------- THE FOOTER ---------- */
+#footer {
+	border-top: 1px solid var(--line);  /* thin line above the footer */
+	margin-top: 46px;                /* space above the line */
+	padding-top: 18px;               /* space between the line and the text */
+	color: var(--text-dim);          /* dimmed */
+	font-size: 12px;                 /* small print */
+}
